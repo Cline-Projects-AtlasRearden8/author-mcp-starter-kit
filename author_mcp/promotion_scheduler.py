@@ -66,12 +66,6 @@ class PromotionScheduler:
             if e.start_date <= now <= e.end_date
         ]
 
-    def get_upcoming(self, days: int = 30) -> list[PromotionEvent]:
-        """Get promotions starting within the next N days."""
-        now = datetime.now()
-        cutoff = now + timedelta(days=days)
-        return [e for e in self.events if now <= e.start_date <= cutoff]
-
     def resize(self) -> None:
         """Sort events by start date."""
         self.events.sort(key=lambda e: e.start_date)

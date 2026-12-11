@@ -5,26 +5,29 @@ A turnkey MCP server starter template for authors who want to automate their wri
 ## Quick Start
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 pip install -r requirements.txt
 
-# Start the MCP server
-python -m mcp_server
+# 2. Start the MCP server
+python -m author_mcp.mcp_server
 
-# Access the web interface at http://localhost:8000
+# 3. Access the web interface at http://localhost:8000
+# 4. Health check at http://localhost:8000/health
 ```
 
 ## Features
 
-- **Book Metadata Manager**: Store and manage book information (title, ASIN, description, tags)
-- **Market Research Tracker**: Track trends, keywords, and competitor data
-- **KDP Sales Dashboard**: Pull Amazon KDP sales data and visualize royalties
-- **Promotion Scheduler**: Plan and track book promotions and marketing campaigns
+- **Book Metadata Manager**: Store and manage book information (title, ASIN, description, tags, genre, series) with CRUD operations and local JSON storage
+- **Market Research Tracker**: Track keyword research (search volume, competition, trend, suggested bid) and competitor information (ASIN, price, rating, reviews, best rank) with filtering by volume and review count
+- **KDP Sales Dashboard**: Scan and display Amazon KDP sales data with report entries, daily sales queries, and totals. Supports adding reports, getting sales for date ranges, and computing total sales/royalty
+- **Promotion Scheduler**: Schedule and track book promotion events with start/end dates, discount percentages, and ASIN associations. Supports getting upcoming promotions (within N days), active promotions, and sorting by start date
 
 ## For Whom
 
-Beginner and intermediate AI authors, self-publishers on KDP, and educator-authors who need practical automation without a development team.
+Beginner and intermediate AI authors, self-publishers on KDP, and educator-authors who need practical automation without a development team. Ideal for authors who currently cope with disconnected spreadsheets and want to centralize their data.
 
 ## License
 
 MIT License. Copyright (c) 2026 Asdale Dynamics, LLC.
+
+See LICENSE for full text.
